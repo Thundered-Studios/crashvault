@@ -4,7 +4,7 @@
 
 ### Phase 1: Polish Current Features
 - [ ] Smart deduplication — Group errors by stacktrace similarity
-- [ ] Rich TUI — Interactive terminal UI for browsing crashes
+- [x] Rich TUI — Interactive terminal UI for browsing crashes
 - [x] Batch operations — Bulk resolve, export, tag
 
 ### Phase 2: Differentiators (CrashVault Superpowers)
@@ -39,7 +39,7 @@
 - [ ] Implement batch analyze command (build/lib files already present)
 - [ ] Implement code review command (build/lib files already present)
 - [ ] Complete webhook feature integration (prototype added in commit 5ae3738)
-- [ ] Test and finalize rich styling across all commands
+- [x] Test and finalize rich styling across all commands
 - [ ] Add comprehensive error handling for server endpoints
 
 ## Documentation
@@ -53,7 +53,7 @@
 - [x] Implement batch operations for issue management
 - [ ] Add export/import for individual issues
 - [x] Add CSV export format support
-- [ ] Create interactive TUI for browsing issues
+- [x] Create interactive TUI for browsing issues
 - [ ] Add support for custom severity levels
 - [ ] Implement issue deduplication based on stacktrace similarity
 - [ ] Add rate limiting for webhook notifications

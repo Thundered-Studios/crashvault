@@ -234,8 +234,9 @@ class TestStatsCommand:
 
         assert result.exit_code == 0
         # Sample issues: 1 open, 1 resolved, 1 ignored
-        assert "open:" in result.output
-        assert "resolved:" in result.output
+        assert "Issues by status:" in result.output
+        assert "open" in result.output
+        assert "resolved" in result.output
 
     def test_stats_shows_event_counts(self, crashvault_home, cli_runner, sample_events):
         """Stats should show event counts by level."""
@@ -245,8 +246,9 @@ class TestStatsCommand:
 
         assert result.exit_code == 0
         # Sample events: 2 error, 1 warning
-        assert "error:" in result.output
-        assert "warning:" in result.output
+        assert "Events by level:" in result.output
+        assert "error" in result.output
+        assert "warning" in result.output
 
     def test_stats_empty_vault(self, crashvault_home, cli_runner):
         """Stats on empty vault should show zeros."""
@@ -256,7 +258,8 @@ class TestStatsCommand:
 
         assert result.exit_code == 0
         # Should show 0 counts
-        assert "open: 0" in result.output or "open:" in result.output
+        assert "Total Issues: 0" in result.output
+        assert "Total Events: 0" in result.output
 
     def test_stats_combines_issues_and_events(self, crashvault_home, cli_runner, sample_issues, sample_events):
         """Stats should show both issue and event statistics."""
