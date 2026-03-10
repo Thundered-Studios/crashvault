@@ -39,6 +39,7 @@ from .commands.decrypt_cmd import decrypt_cmd
 from .commands.batch_cmd import batch_cmd
 from .commands.webhook_cmd import webhook
 # from .commands.server_cmd import server
+from patchy.cli import get_crashvault_command as _patchy_cmd
 
 
 @click.group()
@@ -54,7 +55,7 @@ def cli(ctx):
     
     # Skip password prompt for setup, encrypt, decrypt commands
     # These will be handled separately
-    if ctx.invoked_subcommand in ('setup', 'encrypt', 'decrypt', None):
+    if ctx.invoked_subcommand in ('setup', 'encrypt', 'decrypt', 'patch', None):
         return
     
     if is_vault_encrypted() and not get_vault_password():
@@ -123,6 +124,9 @@ cli.add_command(webhook)
 
 cli.add_command(docs)
 cli.add_command(batch_cmd)
+
+# patchy sub-tool
+cli.add_command(_patchy_cmd(), name="patch")
 
 # aliases
 cli.add_command(ls, name="ls")
