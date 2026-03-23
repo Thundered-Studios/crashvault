@@ -564,4 +564,4 @@ tail -f ~/.crashvault/logs/app.log
 - File issues at the project repository
 
 ## Contributors
-Thanks to Creeperkid2014 / AgentArk5
+Thanks to Ak-dude, AgentArk5, Ramesh Katta, and Vaspyy!
