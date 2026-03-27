@@ -38,8 +38,19 @@ from .commands.encrypt_cmd import encrypt_cmd
 from .commands.decrypt_cmd import decrypt_cmd
 from .commands.batch_cmd import batch_cmd
 from .commands.webhook_cmd import webhook
+from .commands.review_cmd import review_cmd
+from .commands.java_cmd import java_cmd
+from .commands.update_cmd import update_cmd
+from .commands.server_cmd import server_cmd
 # from .commands.server_cmd import server
-from patchy.cli import get_crashvault_command as _patchy_cmd
+
+# Patchy integration (optional)
+try:
+    from patchy.cli import get_crashvault_command as _patchy_cmd
+    PATCHY_AVAILABLE = True
+except ImportError:
+    PATCHY_AVAILABLE = False
+    _patchy_cmd = None
 
 
 @click.group()
@@ -117,6 +128,11 @@ cli.add_command(generate_report)
 cli.add_command(completion)
 cli.add_command(encrypt_cmd, name="encrypt")
 cli.add_command(decrypt_cmd, name="decrypt")
+cli.add_command(batch_cmd, name="batch")
+cli.add_command(review_cmd, name="review")
+cli.add_command(java_cmd, name="java")
+cli.add_command(update_cmd, name="update")
+cli.add_command(server_cmd, name="server")
 
 # webhook and server commands
 cli.add_command(webhook)
@@ -125,8 +141,9 @@ cli.add_command(webhook)
 cli.add_command(docs)
 cli.add_command(batch_cmd)
 
-# patchy sub-tool
-cli.add_command(_patchy_cmd(), name="patch")
+# patchy sub-tool (optional)
+if PATCHY_AVAILABLE and _patchy_cmd:
+    cli.add_command(_patchy_cmd(), name="patch")
 
 # aliases
 cli.add_command(ls, name="ls")
